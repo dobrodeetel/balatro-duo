@@ -1,5 +1,5 @@
 [manifest]
-version = "0.6.4"
+version = "0.8.2"
 dump_lua = false
 priority = 0
 
@@ -20,13 +20,22 @@ position = "at"
 payload = "ease_to = DUO_on_hand(G.GAME.chips, math.floor(hand_chips*mult)),"
 match_indent = true
 
+# The same with Steamodded, which counts the hand in its own function.
+[[patches]]
+[patches.pattern]
+target = "functions/state_events.lua"
+pattern = "ease_to = G.GAME.chips + math.floor( SMODS.calculate_round_score() ),"
+position = "at"
+payload = "ease_to = DUO_on_hand(G.GAME.chips, math.floor(SMODS.calculate_round_score())),"
+match_indent = true
+
 # Out of hands: wait for the partner instead of ending the round.
 [[patches]]
 [patches.pattern]
 target = "game.lua"
 pattern = "if G.GAME.chips - G.GAME.blind.chips >= 0 or G.GAME.current_round.hands_left < 1 then"
 position = "at"
-payload = "if DUO_hp_end() then"
+payload = "local duo_hp = DUO_hp_end(); if duo_hp == 'wait' then return false end; if duo_hp then"
 match_indent = true
 
 # Deck ran out: same, wait for the partner.

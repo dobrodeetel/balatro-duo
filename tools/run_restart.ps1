@@ -33,7 +33,7 @@ while (Get-Process Balatro -ErrorAction SilentlyContinue) {
 }
 Write-Host ("after restart {0:n0} s" -f ((Get-Date) - $t0).TotalSeconds)
 # a guest opened by the host inherits the host's APPDATA (p1)
-$guestLog = "$root\bal-appdata\p2\BalatroDuoP2\duo_log.txt"
-if ($SelfRelaunch) { $guestLog = "$root\bal-appdata\p1\BalatroDuoP2\duo_log.txt" }
+$guestLog = "$root\bal-appdata\p2\BalatroDuo\P2\duo_log.txt"
+if ($SelfRelaunch) { $guestLog = "$root\bal-appdata\p1\BalatroDuo\P2\duo_log.txt" }
 & "$here\check_logs.ps1" "$root\bal-appdata\p1\Balatro\duo_log.txt" $guestLog -Restart $Kill
 exit $LASTEXITCODE

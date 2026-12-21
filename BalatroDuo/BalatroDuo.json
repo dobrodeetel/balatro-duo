@@ -1,0 +1,13 @@
+{
+  "id": "BalatroDuo",
+  "name": "Balatro Duo",
+  "display_name": "Balatro Duo",
+  "author": ["dobrodeetel"],
+  "description": "Co-op for 2-4 players: windows on one PC and/or over the network. Everyone plays their own run, the blind score is shared. Settings: the CO-OP button in the main menu.",
+  "prefix": "duo",
+  "main_file": "smods.lua",
+  "priority": 0,
+  "badge_colour": "3D8BE8",
+  "badge_text_colour": "FFFFFF",
+  "version": "0.8.2"
+}

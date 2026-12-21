@@ -1,4 +1,4 @@
-# Screenshots of the CO-OP menu and the "What is shared" submenu in each game language.
+﻿# Screenshots of the CO-OP menu and the "What is shared" submenu in each game language.
 # Uses its own profile (local\bal-appdata\lang) so the language switch touches no other test.
 #   lang_test.ps1 [-Langs de,fr,...]   -> local\bal-shots\lang\<code>-menu.png, <code>-shared.png
 param([string[]]$Langs = @('en-us', 'ru', 'de', 'fr', 'es_ES', 'es_419', 'it', 'pt_BR', 'pl', 'nl', 'id', 'ja', 'ko', 'zh_CN', 'zh_TW'))
@@ -35,6 +35,9 @@ foreach ($code in $Langs) {
   if (-not (Wait-Log "LANGTEST shared" 15)) { "$code : no submenu"; continue }
   Start-Sleep -Milliseconds 1500
   & "$root\balatro-duo\tools\screenshot.ps1" -Out "$shots\$code-shared.png"
+  foreach ($x in "share", "windows", "join", "hostmenu") {
+    if (Wait-Log "LANGTEST $x" 15) { Start-Sleep -Milliseconds 1500; & "$root\balatro-duo\tools\screenshot.ps1" -Out "$shots\$code-$x.png" }
+  }
   $err = Select-String -Path $log -Pattern 'ERR' | ForEach-Object { $_.Line }
   "$code : ok $(if ($err) { 'ERRORS: ' + ($err -join ' | ') })"
 }

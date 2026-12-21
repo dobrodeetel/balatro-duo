@@ -17,7 +17,9 @@ $scenarios = @(
   @{ name = 'boss rerolls on both sides'; cmd = { & "$here\run_suite.ps1" -Reroll -TimeoutSec 400 } },
   @{ name = 'host paused 30 s during its own count'; cmd = { & "$here\run_suite.ps1" -Pause 30 -TimeoutSec 500 } },
   @{ name = 'ante vouchers on both sides'; cmd = { & "$here\run_suite.ps1" -Ante -TimeoutSec 700 } },
-  @{ name = 'second run in one session (secret hand stays in the first)'; cmd = { & "$here\run_suite.ps1" -Secret -NewRun -Diff 0.1 -TimeoutSec 900 } }
+  @{ name = 'second run in one session (secret hand stays in the first)'; cmd = { & "$here\run_suite.ps1" -Secret -NewRun -Diff 0.1 -TimeoutSec 900 } },
+  @{ name = 'partner Orbital Tag copied by a Double Tag'; cmd = { & "$here\run_suite.ps1" -Orbital -TimeoutSec 500 } },
+  @{ name = 'Burnt Joker levels shared (levels = all)'; cmd = { & "$here\run_suite.ps1" -Burnt -Levels all -TimeoutSec 500 } }
 )
 $results = @()
 $i = 0

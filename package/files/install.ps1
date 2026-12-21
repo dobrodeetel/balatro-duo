@@ -2,7 +2,7 @@
 #   install:   powershell -ExecutionPolicy Bypass -File install.ps1
 #   uninstall: powershell -ExecutionPolicy Bypass -File install.ps1 -Uninstall
 # Puts Lovely (version.dll) next to Balatro.exe and the mod into %APPDATA%\Balatro\Mods.
-# Saves are not touched. The second window keeps its own profile in %APPDATA%\BalatroDuoP2.
+# Saves are not touched. The other windows keep their own profiles in %APPDATA%\BalatroDuo\P2..P4.
 # Messages are in Russian when the Windows display language, regional format or install language is Russian, in English otherwise.
 # This file is saved as UTF-8 with BOM: Windows PowerShell 5.1 needs the BOM to read Cyrillic.
 param([string]$GameDir = "", [string]$ModsDir = "$env:APPDATA\Balatro\Mods", [switch]$Uninstall, [switch]$DetectOnly)
